@@ -7,6 +7,8 @@ TEXT = (
 
 
 def main() -> None:
+    if not 1 <= len(TEXT) <= 160:
+        raise ValueError(f"entry text must be 1-160 characters, got {len(TEXT)}")
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(TEXT, encoding="utf-8")
